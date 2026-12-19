@@ -6,7 +6,7 @@ metadata:
   platform: [darwin, linux]
   scope: fleet
   origin: local
-  requires: "an authenticated GitHub CLI"
+  requires: "an authenticated GitHub CLI and access to Claude Opus 5.5 and Gemini 4 Neon for review"
 ---
 
 # Full Send
@@ -30,18 +30,20 @@ The user grants you permission to:
 1. **Finish the change.** Complete the goal from the user's request with the
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Add one short line to the description that says how you proved
-   the change.
-4. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
+2. **Prove it.** Rebase onto the latest default branch and get proof for every
+   change you made. See "Proof".
+3. **Review before opening the PR.** Get both read-only reviews, verify the
+   findings yourself, and prove any fixes. See "Pre-PR review".
+4. **File the PR** with the `file-pr` skill only after step 3 is complete.
+   Add one short line to the description that says how you proved the change.
+5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
-5. **Merge** when the merge gate passes.
-6. **Clean up** what this run created. See "Cleanup".
-7. **Report** in your final message: the PR link, the merge commit, your proof,
+6. **Merge** when the merge gate passes.
+7. **Clean up** what this run created. See "Cleanup".
+8. **Report** in your final message: the PR link, the merge commit, your proof,
    each decision you made for the user, and anything cleanup left behind.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
@@ -62,6 +64,27 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
+
+## Pre-PR review
+
+Run two independent reviews in parallel at high effort with Claude Opus 5.5
+through Claude and Gemini 4 Neon through Antigravity. In T3 Code,
+resolve the models with `orchestrator_capabilities` and use `delegate_task`
+with `role: "review"`. Set `effort` for Claude and `thought_level` for
+Antigravity in `target.options`. Elsewhere, use the harness's subagent tools.
+If either review is unavailable, report the blocker without substituting a
+model or opening the PR.
+
+Give both reviewers the user's request and the full proposed diff, including
+new files. Tell them to report concrete problems with a realistic trigger and
+impact. Explicitly forbid reviewers from editing files, committing, pushing,
+or taking any PR actions.
+
+Wait for both reports before changing the diff. Verify each finding yourself
+by tracing the affected path or reproducing the issue. Fix only confirmed,
+in-scope problems that matter in realistic use. Skip speculative or extremely
+unlikely edge cases, style nits, and unrelated improvements. Make the smallest
+fix that works and rerun the relevant checks before opening the PR.
 
 ## Merge gate
 
