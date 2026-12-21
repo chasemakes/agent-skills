@@ -15,7 +15,7 @@ or feedback. The council members are fixed:
 
 | Member | Provider | Reasoning effort |
 | --- | --- | --- |
-| Claude Opus 5.5 | Claude | high |
+| Claude Opus 5.6 | Claude | high |
 | GPT Sol (latest version) | Codex | high |
 | Gemini 4 Neon | Antigravity | high |
 
@@ -50,7 +50,7 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus 5.5 | 7/10 | 9/10 |
+| Claude Opus 5.6 | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
 | Gemini 4 Neon | 8/10 | 9/10 |
 ```
