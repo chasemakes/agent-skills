@@ -6,7 +6,7 @@ metadata:
   platform: [darwin, linux]
   scope: fleet
   origin: local
-  requires: "an authenticated GitHub CLI and access to Claude Opus 5.5 and Gemini 4 Neon for review"
+  requires: "an authenticated GitHub CLI and access to Claude Opus 5.6 and Gemini 4 Neon for review"
 ---
 
 # Full Send
@@ -67,7 +67,7 @@ Ask the user.
 
 ## Pre-PR review
 
-Run two independent reviews in parallel at high effort with Claude Opus 5.5
+Run two independent reviews in parallel at high effort with Claude Opus 5.6
 through Claude and Gemini 4 Neon through Antigravity. In T3 Code,
 resolve the models with `orchestrator_capabilities` and use `delegate_task`
 with `role: "review"`. Set `effort` for Claude and `thought_level` for
